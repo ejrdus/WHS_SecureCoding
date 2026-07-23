@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block title %}{{ peer.username }}님과의 대화{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">1:1 쪽지</p><h1><a href="{{ url_for('public_profile', user_id=peer.id) }}">{{ peer.username }}</a></h1></div><a class="button-link secondary" href="{{ url_for('inbox') }}">쪽지함</a></div>
+<section class="card" data-peer-id="{{ peer.id }}" data-me-id="{{ current_user.id }}">
+  <ul id="dm-messages">
+    {% for m in history %}<li class="{{ 'mine' if m.sender_id == current_user.id else 'theirs' }}"><strong>{{ m.sender_name }}</strong>: {{ m.body }}</li>{% endfor %}
+  </ul>
+  <label>메시지<input id="dm-input" maxlength="500" autocomplete="off"></label><button id="dm-send">전송</button><p id="chat-error" class="error"></p>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js" defer></script>
+<script src="{{ url_for('static', filename='dm.js') }}" defer></script>
+{% endblock %}

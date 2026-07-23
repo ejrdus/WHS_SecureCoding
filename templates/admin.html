@@ -1,0 +1,21 @@
+{% extends 'base.html' %}{% block title %}관리자{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">관리자 콘솔</p><h1>플랫폼 관리</h1></div></div>
+
+<h2>사용자 ({{ users|length }})</h2>
+<table class="admin-table"><thead><tr><th>사용자명</th><th>상태</th><th>신고</th><th>잔액</th><th>작업</th></tr></thead><tbody>
+{% for u in users %}<tr><td><a href="{{ url_for('public_profile', user_id=u.id) }}">{{ u.username }}</a>{% if u.is_admin %} <span class="badge reserved">관리자</span>{% endif %}</td><td>{{ '정지' if u.status == 'suspended' else '활성' }}</td><td>{{ u.report_count }}</td><td>{{ '{:,.0f}'.format(u.balance_cents / 100) }}원</td>
+<td>{% if not u.is_admin %}<form method="post" action="{{ url_for('admin_user_status', user_id=u.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% if u.status == 'suspended' %}<button name="action" value="activate">활성화</button>{% else %}<button class="danger" name="action" value="suspend">정지</button>{% endif %}</form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+
+<h2>상품 ({{ products|length }})</h2>
+<table class="admin-table"><thead><tr><th>상품명</th><th>판매자</th><th>상태</th><th>신고</th><th>작업</th></tr></thead><tbody>
+{% for p in products %}<tr><td><a href="{{ url_for('view_product', product_id=p.id) }}">{{ p.title }}</a></td><td>{{ p.seller_name }}</td><td>{{ {'available': '판매중', 'reserved': '예약중', 'sold': '판매완료', 'blocked': '차단됨'}[p.status] }}</td><td>{{ p.report_count }}</td>
+<td class="admin-actions">{% if p.status == 'blocked' %}<form method="post" action="{{ url_for('admin_product_status', product_id=p.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button name="action" value="unblock">차단해제</button></form>{% else %}<form method="post" action="{{ url_for('admin_product_status', product_id=p.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" name="action" value="block">차단</button></form>{% endif %}<form method="post" action="{{ url_for('admin_product_status', product_id=p.id) }}" class="inline" onsubmit="return confirm('삭제하시겠습니까?');"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger" name="action" value="delete">삭제</button></form></td></tr>{% endfor %}
+</tbody></table>
+
+<h2>신고 ({{ reports|length }})</h2>
+<table class="admin-table"><thead><tr><th>신고자</th><th>대상 ID</th><th>사유</th><th>상태</th><th>작업</th></tr></thead><tbody>
+{% for r in reports %}<tr><td>{{ r.reporter_name }}</td><td><code>{{ r.target_id }}</code></td><td>{{ r.reason }}</td><td>{{ '처리완료' if r.resolved else '미처리' }}</td>
+<td>{% if not r.resolved %}<form method="post" action="{{ url_for('admin_resolve_report', report_id=r.id) }}" class="inline"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button name="action" value="resolve">처리완료</button></form>{% endif %}</td></tr>{% endfor %}
+</tbody></table>
+{% endblock %}

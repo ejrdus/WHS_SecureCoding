@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}{{ user.username }} 프로필{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">사용자 프로필</p><h1>{{ user.username }}{% if user.status == 'suspended' %} <span class="badge sold">정지됨</span>{% endif %}</h1></div>
+{% if current_user.id != user.id %}<a class="button-link" href="{{ url_for('conversation', peer_id=user.id) }}">쪽지 보내기</a>{% endif %}</div>
+<article class="card"><p>{{ user.bio if user.bio else '소개글이 없습니다.' }}</p><p class="muted">가입일 {{ user.created_at }}</p>
+{% if current_user.id != user.id %}<p><a href="{{ url_for('report', target_id=user.id) }}">이 사용자 신고</a></p>{% endif %}</article>
+<h2>등록한 상품</h2>
+{% for product in products %}<article class="card product-card"><div><span class="badge {{ product.status }}">{{ {'available': '판매중', 'reserved': '예약중', 'sold': '판매완료', 'blocked': '차단됨'}[product.status] }}</span><h2><a href="{{ url_for('view_product', product_id=product.id) }}">{{ product.title }}</a></h2><p class="price">{{ '{:,.0f}'.format(product.price_cents / 100) }}원</p></div></article>{% else %}<p class="empty">등록한 상품이 없습니다.</p>{% endfor %}
+{% endblock %}

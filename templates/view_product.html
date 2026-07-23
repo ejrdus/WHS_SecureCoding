@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% block title %}상품 상세{% endblock %}{% block content %}
+{% set icons = {'전자기기': '💻', '의류': '👕', '생활용품': '🧺', '도서': '📚', '취미': '🎮', '기타': '📦'} %}
+{% set labels = {'available': '판매중', 'reserved': '예약중', 'sold': '판매완료', 'blocked': '차단됨'} %}
+<div class="card">
+  <div class="thumb" style="height:180px;font-size:4rem">{{ icons.get(product.category, '📦') }}</div>
+  <div class="card-meta" style="margin:.6rem 0"><span class="badge {{ product.status }}">{{ labels[product.status] }}</span><span class="tag">{{ product.category }}</span></div>
+  <h1>{{ product.title }}</h1>
+  <p class="price detail-price">{{ '{:,.0f}'.format(product.price_cents / 100) }}원</p>
+  <p style="white-space:pre-wrap">{{ product.description }}</p>
+  <div class="stat-row"><span>판매자 <a href="{{ url_for('public_profile', user_id=product.seller_id) }}">{{ product.seller_name }}</a></span><span>👁 조회 {{ product.views }}</span><span>등록일 {{ product.created_at }}</span></div>
+  <p class="muted" style="font-size:.8rem">신고 대상 ID: <code>{{ product.id }}</code></p>
+  {% if current_user.id == product.seller_id %}
+    <div class="actions"><a class="button-link" href="{{ url_for('edit_product', product_id=product.id) }}">수정</a><form method="post" action="{{ url_for('delete_product', product_id=product.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="danger">삭제</button></form></div>
+  {% else %}
+    <div class="actions">
+      <form method="post" action="{{ url_for('toggle_favorite', product_id=product.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost">{{ '♥ 관심상품 해제' if is_favorite else '♡ 관심상품 저장' }}</button></form>
+      <a class="button-link" href="{{ url_for('conversation', peer_id=product.seller_id) }}">💬 판매자에게 쪽지</a>
+      <a class="button-link secondary" href="{{ url_for('report', target_id=product.id) }}">🚨 상품 신고</a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

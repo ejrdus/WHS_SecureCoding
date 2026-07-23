@@ -1,0 +1,10 @@
+{% extends 'base.html' %}{% block title %}오류{% endblock %}{% block content %}
+<div class="auth-wrap" style="text-align:center">
+  <div class="card">
+    <div style="font-size:3rem">⚠️</div>
+    <h1>문제가 발생했습니다</h1>
+    <p class="muted">{{ message }}</p>
+    <a class="button-link" href="{{ url_for('index') }}">홈으로 돌아가기</a>
+  </div>
+</div>
+{% endblock %}

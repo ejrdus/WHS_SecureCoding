@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}회원가입{% endblock %}{% block content %}
+<div class="auth-wrap">
+  <div class="card">
+    <h1>회원가입</h1>
+    <p class="auth-sub">몇 초면 시작할 수 있어요</p>
+    <form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label>사용자명<input name="username" autocomplete="username" minlength="3" maxlength="30" required placeholder="영문·숫자·밑줄 3~30자"></label>
+      <label>비밀번호<input type="password" name="password" autocomplete="new-password" minlength="12" required></label>
+      <p class="muted" style="margin-top:-.4rem;font-size:.82rem">12자 이상, 대문자·소문자·숫자·특수문자를 각각 포함하세요.</p>
+      <button>가입하기</button>
+    </form>
+    <p class="auth-alt">이미 계정이 있으신가요? <a href="{{ url_for('login') }}">로그인</a></p>
+  </div>
+</div>
+{% endblock %}

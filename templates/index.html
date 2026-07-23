@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block content %}
+<section class="hero">
+  <h1>안전하게 사고파는<br>중고거래 플랫폼</h1>
+  <p>보안을 최우선으로 설계한 실습용 중고거래 마켓입니다. 상품 등록·검색부터 1:1 쪽지, 가상 지갑 송금까지 한 곳에서.</p>
+  <div class="cta">
+    <a class="button-link" href="{{ url_for('register') }}">회원가입 시작하기</a>
+    <a class="button-link ghost" href="{{ url_for('login') }}">로그인</a>
+  </div>
+  <div class="hero-chips">
+    <span>🔒 CSRF · XSS 방지</span><span>💸 안전한 송금</span><span>💬 실시간 채팅</span><span>🛡️ 신고 자동 차단</span>
+  </div>
+</section>
+
+<h2 style="margin:2rem 0 1rem">주요 기능</h2>
+<div class="feature-grid">
+  <article class="card"><div class="ico">🛍️</div><h3>상품 거래</h3><p>카테고리·가격·상태별 검색과 필터로 원하는 상품을 빠르게 찾고 등록하세요.</p></article>
+  <article class="card"><div class="ico">💬</div><h3>소통</h3><p>전체 실시간 채팅과 판매자와의 1:1 쪽지로 안전하게 대화할 수 있습니다.</p></article>
+  <article class="card"><div class="ico">👛</div><h3>가상 지갑</h3><p>지갑을 충전하고 사용자 간 송금이 가능합니다. 모든 거래는 안전하게 처리됩니다.</p></article>
+  <article class="card"><div class="ico">🚨</div><h3>신고 · 자동 차단</h3><p>불량 상품·사용자를 신고하면 누적 시 자동으로 차단·정지됩니다.</p></article>
+  <article class="card"><div class="ico">🛠️</div><h3>관리자 콘솔</h3><p>관리자가 사용자·상품·신고 등 플랫폼 전체를 관리합니다.</p></article>
+  <article class="card"><div class="ico">🔐</div><h3>보안 설계</h3><p>비밀번호 해싱, 세션 보호, 접근 제어를 개발 전 과정에 적용했습니다.</p></article>
+</div>
+{% endblock %}

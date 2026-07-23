@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% block title %}상품 등록{% endblock %}{% block content %}
+<div style="max-width:560px;margin:0 auto">
+<h1>상품 등록</h1>
+<div class="card">
+<form method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <label>제목<input name="title" maxlength="100" required></label>
+  <label>카테고리<select name="category">{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>
+  <label>설명<textarea name="description" maxlength="2000" required></textarea></label>
+  <label>가격(원)<input name="price" inputmode="decimal" required></label>
+  <button>등록</button>
+</form>
+</div>
+</div>
+{% endblock %}

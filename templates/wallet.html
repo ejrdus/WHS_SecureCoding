@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% block title %}지갑{% endblock %}{% block content %}
+<div class="balance-card"><div class="label">💳 내 지갑 잔액</div><div class="amount">{{ '{:,.0f}'.format(user.balance_cents / 100) }}원</div></div>
+<div class="wallet-grid">
+  <section class="card"><h2>충전</h2><form method="post" action="{{ url_for('deposit') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>충전 금액(원)<input name="amount" inputmode="decimal" required></label><button>충전하기</button></form></section>
+  <section class="card"><h2>송금</h2><form method="post" action="{{ url_for('transfer') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>받는 사용자명<input name="recipient" maxlength="30" required></label><label>금액(원)<input name="amount" inputmode="decimal" required></label><button>송금하기</button></form></section>
+</div>
+<h2>거래 내역</h2>
+{% for t in transactions %}
+<article class="card"><p>
+  {% if t.kind == 'deposit' %}<span class="badge available">충전</span> +{{ '{:,.0f}'.format(t.amount_cents / 100) }}원
+  {% elif t.sender_id == user.id %}<span class="badge reserved">송금</span> -{{ '{:,.0f}'.format(t.amount_cents / 100) }}원 → {{ t.recipient_name }}
+  {% else %}<span class="badge available">수신</span> +{{ '{:,.0f}'.format(t.amount_cents / 100) }}원 ← {{ t.sender_name }}{% endif %}
+</p><p class="muted">{{ t.created_at }}</p></article>
+{% else %}<p class="empty">거래 내역이 없습니다.</p>{% endfor %}
+{% endblock %}

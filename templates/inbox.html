@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block title %}쪽지함{% endblock %}{% block content %}
+<div class="page-heading"><div><p class="eyebrow">1:1 쪽지</p><h1>쪽지함</h1></div></div>
+{% for c in conversations %}
+<article class="card"><h2><a href="{{ url_for('conversation', peer_id=c.peer_id) }}">{{ c.peer_name }}</a></h2><p class="muted">{{ c.body }}</p><p class="muted">{{ c.created_at }}</p></article>
+{% else %}<p class="empty">주고받은 쪽지가 없습니다. 상품 상세나 사용자 프로필에서 쪽지를 시작하세요.</p>{% endfor %}
+{% endblock %}

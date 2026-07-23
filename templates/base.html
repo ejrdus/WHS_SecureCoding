@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Secure Market{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-csrf-token="{{ csrf_token() }}">
+  <div class="topbar">
+    <nav class="topbar-inner">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-dot"></span>Secure Market</a>
+      {% if current_user %}
+        <a class="navlink" href="{{ url_for('dashboard') }}">둘러보기</a>
+        <a class="navlink" href="{{ url_for('my_products') }}">내 상품</a>
+        <a class="navlink" href="{{ url_for('favorites') }}">관심상품</a>
+        <a class="navlink" href="{{ url_for('inbox') }}">쪽지{% if unread_count %}<span class="nav-badge">{{ unread_count }}</span>{% endif %}</a>
+        <a class="navlink" href="{{ url_for('wallet') }}">지갑</a>
+        <a class="navlink" href="{{ url_for('profile') }}">프로필</a>
+        <a class="navlink" href="{{ url_for('report') }}">신고</a>
+        {% if current_user.is_admin %}<a class="navlink" href="{{ url_for('admin') }}">관리자</a>{% endif %}
+        <div class="nav-right">
+          <span class="muted" style="font-size:.85rem">{{ current_user.username }}님</span>
+          <form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn-ghost">로그아웃</button></form>
+        </div>
+      {% else %}
+        <div class="nav-right">
+          <a class="navlink" href="{{ url_for('login') }}">로그인</a>
+          <a class="button-link" href="{{ url_for('register') }}">회원가입</a>
+        </div>
+      {% endif %}
+    </nav>
+  </div>
+  <main>
+    {% for category, message in get_flashed_messages(with_categories=true) %}<p class="notice {{ category }}" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
